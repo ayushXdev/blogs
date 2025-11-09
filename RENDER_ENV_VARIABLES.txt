@@ -1,0 +1,314 @@
+================================================================================
+LARAVEL APPLICATION - ENVIRONMENT VARIABLES FOR RENDER DEPLOYMENT
+================================================================================
+
+This file contains all environment variables required to deploy your Laravel
+application on Render. Copy these variables to your Render dashboard under
+Environment Variables section.
+
+================================================================================
+REQUIRED VARIABLES (Must be set)
+================================================================================
+
+APP_NAME=MyApp
+Description: Your application name
+Example: MyApp or Laravel
+
+APP_ENV=production
+Description: Application environment (production, staging, local)
+Example: production
+
+APP_KEY=
+Description: Application encryption key (REQUIRED - Generate with: php artisan key:generate)
+Example: base64:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+IMPORTANT: Generate this key and set it before deployment!
+
+APP_DEBUG=false
+Description: Enable/disable debug mode (set to false for production)
+Example: false
+
+APP_URL=
+Description: Your application URL on Render
+Example: https://your-app-name.onrender.com
+IMPORTANT: Replace with your actual Render URL after deployment
+
+================================================================================
+DATABASE CONFIGURATION
+================================================================================
+
+Option 1: SQLite (Default - Good for small apps)
+DB_CONNECTION=sqlite
+DB_DATABASE=/opt/render/project/src/database/database.sqlite
+Description: SQLite database path (Render provides persistent disk at /opt/render/project/src)
+
+Option 2: MySQL/PostgreSQL (Recommended for production)
+DB_CONNECTION=mysql
+DB_HOST=
+Description: Database host from Render database service
+Example: dbserver.prod.render.com
+
+DB_PORT=3306
+Description: Database port (3306 for MySQL, 5432 for PostgreSQL)
+Example: 3306
+
+DB_DATABASE=
+Description: Database name
+Example: myapp_db
+
+DB_USERNAME=
+Description: Database username
+Example: myapp_user
+
+DB_PASSWORD=
+Description: Database password
+Example: your_secure_password
+
+DB_URL=
+Description: Full database URL (alternative to individual settings)
+Example: mysql://user:password@host:port/database
+
+================================================================================
+CACHE CONFIGURATION
+================================================================================
+
+CACHE_STORE=database
+Description: Cache driver (database, file, redis, array)
+Example: database
+Note: For production, consider using Redis if available on Render
+
+REDIS_HOST=127.0.0.1
+Description: Redis host (if using Redis cache)
+Example: redis-server.onrender.com
+
+REDIS_PASSWORD=
+Description: Redis password (if required)
+Example: your_redis_password
+
+REDIS_PORT=6379
+Description: Redis port
+Example: 6379
+
+================================================================================
+SESSION CONFIGURATION
+================================================================================
+
+SESSION_DRIVER=database
+Description: Session driver (database, file, cookie, redis)
+Example: database
+
+SESSION_LIFETIME=120
+Description: Session lifetime in minutes
+Example: 120
+
+SESSION_ENCRYPT=false
+Description: Encrypt session data
+Example: false
+
+SESSION_PATH=/
+Description: Session cookie path
+Example: /
+
+SESSION_DOMAIN=
+Description: Session cookie domain (leave empty for auto)
+Example: .yourdomain.com
+
+================================================================================
+QUEUE CONFIGURATION
+================================================================================
+
+QUEUE_CONNECTION=database
+Description: Queue driver (sync, database, redis, sqs)
+Example: database
+Note: Use 'sync' for simple apps, 'database' for background jobs
+
+================================================================================
+MAIL CONFIGURATION
+================================================================================
+
+MAIL_MAILER=smtp
+Description: Mail driver (smtp, sendmail, mailgun, ses, postmark, resend, log)
+Example: smtp
+
+MAIL_HOST=smtp.mailtrap.io
+Description: SMTP server host
+Example: smtp.gmail.com, smtp.mailgun.org, smtp.mailtrap.io
+
+MAIL_PORT=2525
+Description: SMTP server port
+Example: 587 (TLS), 465 (SSL), 2525 (Mailtrap)
+
+MAIL_USERNAME=
+Description: SMTP username
+Example: your-email@gmail.com
+
+MAIL_PASSWORD=
+Description: SMTP password or app password
+Example: your-app-password
+
+MAIL_ENCRYPTION=tls
+Description: Encryption method (tls, ssl, null)
+Example: tls
+
+MAIL_FROM_ADDRESS=noreply@example.com
+Description: Default sender email address
+Example: noreply@yourdomain.com
+
+MAIL_FROM_NAME="${APP_NAME}"
+Description: Default sender name
+Example: MyApp
+
+Alternative Mail Services:
+----------------------------
+MAILGUN_DOMAIN=
+MAILGUN_SECRET=
+MAILGUN_ENDPOINT=api.mailgun.net
+
+POSTMARK_TOKEN=
+
+RESEND_KEY=
+
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+
+================================================================================
+FILE STORAGE CONFIGURATION
+================================================================================
+
+FILESYSTEM_DISK=local
+Description: Default filesystem disk (local, public, s3)
+Example: local
+
+AWS_ACCESS_KEY_ID=
+Description: AWS access key (if using S3)
+Example: your-aws-key
+
+AWS_SECRET_ACCESS_KEY=
+Description: AWS secret key (if using S3)
+Example: your-aws-secret
+
+AWS_DEFAULT_REGION=us-east-1
+Description: AWS region (if using S3)
+Example: us-east-1
+
+AWS_BUCKET=
+Description: S3 bucket name (if using S3)
+Example: myapp-storage
+
+AWS_USE_PATH_STYLE_ENDPOINT=false
+Description: Use path-style endpoint for S3
+Example: false
+
+================================================================================
+LOG CONFIGURATION
+================================================================================
+
+LOG_CHANNEL=stack
+Description: Log channel (stack, single, daily, slack, syslog, errorlog)
+Example: stack
+
+LOG_LEVEL=error
+Description: Log level (emergency, alert, critical, error, warning, notice, info, debug)
+Example: error
+Note: Use 'error' for production, 'debug' for development
+
+================================================================================
+ADDITIONAL SECURITY & OPTIMIZATION
+================================================================================
+
+BCRYPT_ROUNDS=12
+Description: Bcrypt hashing rounds
+Example: 12
+
+TELESCOPE_ENABLED=false
+Description: Enable Laravel Telescope (set to false for production)
+Example: false
+
+PULSE_ENABLED=false
+Description: Enable Laravel Pulse (set to false for production)
+Example: false
+
+NIGHTWATCH_ENABLED=false
+Description: Enable Nightwatch (set to false for production)
+Example: false
+
+================================================================================
+RENDER-SPECIFIC VARIABLES
+================================================================================
+
+PORT=10000
+Description: Port number (Render automatically sets this, but you can override)
+Example: 10000
+Note: Render sets this automatically, usually no need to set manually
+
+================================================================================
+QUICK SETUP CHECKLIST FOR RENDER
+================================================================================
+
+1. REQUIRED - Set these first:
+   [ ] APP_KEY (generate with: php artisan key:generate)
+   [ ] APP_ENV=production
+   [ ] APP_DEBUG=false
+   [ ] APP_URL=https://your-app-name.onrender.com
+
+2. DATABASE - Choose one:
+   [ ] SQLite: DB_CONNECTION=sqlite, DB_DATABASE=/opt/render/project/src/database/database.sqlite
+   [ ] MySQL: DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+
+3. SESSIONS & CACHE:
+   [ ] SESSION_DRIVER=database
+   [ ] CACHE_STORE=database
+
+4. MAIL (if sending emails):
+   [ ] MAIL_MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD
+
+5. OPTIONAL - Based on your needs:
+   [ ] Queue configuration
+   [ ] File storage (S3 if needed)
+   [ ] Redis (if using)
+
+================================================================================
+GENERATING APP_KEY
+================================================================================
+
+To generate your APP_KEY, run this command locally:
+php artisan key:generate --show
+
+Or let Render generate it automatically by including in buildCommand:
+php artisan key:generate
+
+================================================================================
+NOTES
+================================================================================
+
+- Never commit .env file to version control
+- All sensitive values should be set in Render Environment Variables
+- Test your configuration in staging before production
+- Use Render's persistent disk (/opt/render/project/src) for SQLite database
+- Render provides free PostgreSQL and MySQL databases - consider using them
+- For production, always use APP_DEBUG=false
+- Use strong passwords for database and mail credentials
+
+================================================================================
+EXAMPLE MINIMAL CONFIGURATION FOR RENDER
+================================================================================
+
+APP_NAME=MyApp
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=base64:YOUR_GENERATED_KEY_HERE
+APP_URL=https://myapp.onrender.com
+
+DB_CONNECTION=sqlite
+DB_DATABASE=/opt/render/project/src/database/database.sqlite
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+
+MAIL_MAILER=log
+LOG_CHANNEL=stack
+LOG_LEVEL=error
+
+================================================================================
+

@@ -1,0 +1,102 @@
+services:
+  - type: web
+    name: laravel-app
+    env: php
+    plan: free
+    buildCommand: |
+      composer install --optimize-autoloader --no-dev
+      php artisan key:generate --force
+      php artisan migrate --force
+      php artisan config:cache
+      php artisan route:cache
+      php artisan view:cache
+    startCommand: php artisan serve --host 0.0.0.0 --port 10000
+
+    envVars:
+      # Laravel Basic Config
+      - key: APP_NAME
+        value: Laravel
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value: https://your-app-name.onrender.com
+      - key: APP_KEY
+        generateValue: true
+
+      # Logging
+      - key: LOG_CHANNEL
+        value: stack
+      - key: LOG_LEVEL
+        value: debug
+
+      # Database (External MySQL, e.g., PlanetScale / Aiven / Railway)
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        value: your-mysql-hostname
+      - key: DB_PORT
+        value: 3306
+      - key: DB_DATABASE
+        value: blogs
+      - key: DB_USERNAME
+        value: your-mysql-username
+      - key: DB_PASSWORD
+        value: your-mysql-password
+
+      # Session / Cache / Queue
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_LIFETIME
+        value: 120
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+
+      # Redis (optional)
+      - key: REDIS_CLIENT
+        value: phpredis
+      - key: REDIS_HOST
+        value: 127.0.0.1
+      - key: REDIS_PORT
+        value: 6379
+      - key: REDIS_PASSWORD
+        value: null
+
+      # Mail (Gmail SMTP)
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: 587
+      - key: MAIL_USERNAME
+        value: vishnu.as2513@gmail.com
+      - key: MAIL_PASSWORD
+        value: ubmizlxptdltzpvg
+      - key: MAIL_ENCRYPTION
+        value: tls
+      - key: MAIL_FROM_ADDRESS
+        value: vishnu.as2513@gmail.com
+      - key: MAIL_FROM_NAME
+        value: "Laravel"
+
+      # AWS (optional placeholders)
+      - key: AWS_ACCESS_KEY_ID
+        value: ""
+      - key: AWS_SECRET_ACCESS_KEY
+        value: ""
+      - key: AWS_DEFAULT_REGION
+        value: us-east-1
+      - key: AWS_BUCKET
+        value: ""
+      - key: AWS_USE_PATH_STYLE_ENDPOINT
+        value: "false"
+
+      # Frontend
+      - key: VITE_APP_NAME
+        value: Laravel
